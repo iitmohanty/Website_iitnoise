@@ -7,7 +7,241 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0d1322;
+      --bg-card: #11192c;
+      --bg-card-hover: #16213a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.55);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
+      --transition: 0.22s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: #04070e;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding: 8px 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar-links { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+    .topbar-links a:hover { color: var(--accent); }
+    .divider { color: var(--text-muted); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-strong), #2563eb);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .brand-text { font-size: 1.05rem; }
+    .nav-menu { display: flex; align-items: center; gap: 20px; }
+    .nav-link { font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); padding: 6px 2px; border-bottom: 2px solid transparent; transition: all var(--transition); }
+    .nav-link:hover, .nav-link.active { color: var(--text-primary); border-bottom-color: var(--accent); }
+    .nav-cta { background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid var(--border-accent); padding: 7px 14px; border-radius: 8px; }
+    .nav-cta:hover { background: var(--accent-strong); color: #fff; border-bottom-color: transparent; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .nav-toggle span { width: 24px; height: 2px; background: var(--text-primary); }
+
+    /* Hero */
+    .hero { position: relative; padding: 72px 0 64px; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .hero-glow {
+      position: absolute; top: -140px; right: -100px; width: 540px; height: 540px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .pill {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border-accent);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .accent { color: var(--accent); }
+    .hero-sub { color: var(--text-secondary); font-size: 1.05rem; max-width: 580px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.92rem; padding: 12px 22px; border-radius: 10px; cursor: pointer; transition: all var(--transition); border: 1px solid transparent; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-strong), #2563eb); color: #fff; box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35); }
+    .btn-secondary { background: var(--bg-card); color: var(--text-primary); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .stat-num { display: block; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+    .stat-label { font-size: 0.8rem; color: var(--text-secondary); }
+
+    /* Wave Card */
+    .wave-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+    .wave-header { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #090e1a; border-bottom: 1px solid var(--border); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+    .wave-title { margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-secondary); }
+    #waveCanvas { display: block; width: 100%; height: 220px; background: radial-gradient(circle at center, #0f172a 0%, #070b14 100%); }
+    .wave-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--border); background: #090e1a; }
+    .mono-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
+    .mono-val { font-size: 0.82rem; font-weight: 500; color: var(--text-primary); }
+
+    /* Portal Cards Section */
+    .section { padding: 64px 0; }
+    .section-heading {
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-heading h2 { font-size: 1.55rem; letter-spacing: -0.02em; }
+    .section-heading p { color: var(--text-secondary); font-size: 0.94rem; }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .portal-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 220px;
+      background: linear-gradient(180deg, #131c31 0%, #0f1627 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-top: 2px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .portal-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      border-top-color: var(--accent);
+      background: linear-gradient(180deg, #18233d 0%, #121b30 100%);
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.16);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .portal-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .portal-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .card-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .portal-card:hover .card-footer-link {
+      color: #7dd3fc;
+    }
+
+    /* Footer */
+    .footer { background: #04070e; border-top: 1px solid var(--border); padding-top: 48px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr; gap: 32px; padding-bottom: 36px; }
+    .footer-brand { margin-bottom: 14px; }
+    .footer-desc { font-size: 0.88rem; color: var(--text-secondary); }
+    .footer h4 { font-size: 0.95rem; margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { font-size: 0.88rem; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid var(--border); padding: 20px 24px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-toggle { display: flex; }
+      .nav-menu {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+        flex-direction: column; padding: 20px 24px; align-items: flex-start;
+      }
+      .nav-menu.open { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .portal-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
@@ -94,54 +328,66 @@
 
     <section class="section">
       <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>Explore the Laboratory</h2>
+            <p>Select a section to view detailed research, equipment, courses, and consultancy records.</p>
+          </div>
+        </div>
+
         <div class="portal-grid">
-          <a href="about.html" class="card portal-card">
+          <a href="about.html" class="portal-card">
             <div>
-              <span class="section-tag">Principal Investigator</span>
+              <span class="card-tag">Principal Investigator</span>
               <h3>About Prof. A. R. Mohanty</h3>
               <p>Academic credentials, fellowships (FNAE, FASI, FCMSI), international visiting roles, and honors.</p>
             </div>
-            <span class="text-link">Open About Page →</span>
+            <span class="card-footer-link">Open About Page →</span>
           </a>
-          <a href="research.html" class="card portal-card">
+
+          <a href="research.html" class="portal-card">
             <div>
-              <span class="section-tag">17 Domains</span>
+              <span class="card-tag">17 Domains</span>
               <h3>Research &amp; Consultancy</h3>
               <p>Active noise control, building/studio acoustics, NVH, MCSA, underwater acoustics, and rotor balancing.</p>
             </div>
-            <span class="text-link">Explore Research →</span>
+            <span class="card-footer-link">Explore Research →</span>
           </a>
-          <a href="laboratory.html" class="card portal-card">
+
+          <a href="laboratory.html" class="portal-card">
             <div>
-              <span class="section-tag">Infrastructure</span>
+              <span class="card-tag">Infrastructure</span>
               <h3>Laboratory Facilities</h3>
               <p>Impedance tubes, multi-channel FFT analyzers, machinery fault simulators, and wireless IIoT DAQ.</p>
             </div>
-            <span class="text-link">View Laboratory →</span>
+            <span class="card-footer-link">View Laboratory →</span>
           </a>
-          <a href="resources.html" class="card portal-card">
+
+          <a href="resources.html" class="portal-card">
             <div>
-              <span class="section-tag">Open Courseware</span>
+              <span class="card-tag">Open Courseware</span>
               <h3>NPTEL &amp; GIAN Resources</h3>
               <p>Video lecture series on Machinery Condition Monitoring and Acoustics &amp; Industrial Noise Control.</p>
             </div>
-            <span class="text-link">Browse Resources →</span>
+            <span class="card-footer-link">Browse Resources →</span>
           </a>
-          <a href="projects.html" class="card portal-card">
+
+          <a href="projects.html" class="portal-card">
             <div>
-              <span class="section-tag">Track Record</span>
+              <span class="card-tag">Track Record</span>
               <h3>Sponsored Projects &amp; Sponsors</h3>
               <p>DRDO, Naval Research Board, Indian Railways, RCI, and industrial noise/vibration consultancy.</p>
             </div>
-            <span class="text-link">See Projects →</span>
+            <span class="card-footer-link">See Projects →</span>
           </a>
-          <a href="contact.html" class="card portal-card">
+
+          <a href="contact.html" class="portal-card">
             <div>
-              <span class="section-tag">Collaboration</span>
+              <span class="card-tag">Collaboration</span>
               <h3>Contact &amp; Inquiries</h3>
               <p>Reach Prof. A. R. Mohanty at IIT Kharagpur for research collaboration or industrial testing.</p>
             </div>
-            <span class="text-link">Contact Us →</span>
+            <span class="card-footer-link">Contact Us →</span>
           </a>
         </div>
       </div>
@@ -181,6 +427,45 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    }
+
+    const canvas = document.getElementById('waveCanvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+      function drawWave() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        const waves = [
+          { amp: 44, freq: 0.018, speed: 0.04, color: '#38bdf8', width: 2.2 },
+          { amp: 24, freq: 0.036, speed: -0.03, color: '#34d399', width: 1.5 },
+          { amp: 14, freq: 0.06, speed: 0.06, color: 'rgba(129, 140, 248, 0.75)', width: 1.2 }
+        ];
+        waves.forEach((wave) => {
+          ctx.beginPath();
+          ctx.strokeStyle = wave.color;
+          ctx.lineWidth = wave.width;
+          for (let x = 0; x <= w; x += 2) {
+            const envelope = Math.sin((x / w) * Math.PI);
+            const y = h / 2 + Math.sin(x * wave.freq + phase * wave.speed * 25) * wave.amp * envelope;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+        phase += 0.03;
+        requestAnimationFrame(drawWave);
+      }
+      drawWave();
+    }
+  </script>
 </body>
 </html>
