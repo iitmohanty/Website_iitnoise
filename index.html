@@ -1,194 +1,467 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Noise-IIT Kharagpur</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="Bootstrap Agency Template" name="keywords">
-        <meta content="Bootstrap Agency Template" name="description">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noise-IIT Kharagpur | Acoustics &amp; Condition Monitoring</title>
+  <meta name="description" content="Research, Consulting, and Teaching in Acoustics, Noise Control, Vibration, and Machinery Condition Monitoring — Department of Mechanical Engineering, IIT Kharagpur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Contact Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-meta">
+        <span>Department of Mechanical Engineering, IIT Kharagpur</span>
+      </div>
+      <div class="topbar-links">
+        <a href="tel:+919434016966">+91-94340-16966</a>
+        <span class="divider">•</span>
+        <a href="mailto:amohanty@mech.iitkgp.ac.in">amohanty@mech.iitkgp.ac.in</a>
+      </div>
+    </div>
+  </div>
 
-        <!-- Favicon -->
-        <link href="img/favicon.ico" rel="icon">
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-badge">IIT-NOISE</span>
+        <span class="brand-text">Noise-IIT Kharagpur</span>
+      </a>
 
-        <!-- Google Font -->
-        <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"> 
-        
-        <!-- CSS Libraries -->
-        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="lib/slick/slick.css" rel="stylesheet">
-        <link href="libs/slick/slick-theme.css" rel="stylesheet">
-        <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-        <!-- Template Stylesheet -->
-        <link href="css/style.css" rel="stylesheet">
-    </head>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#laboratory" class="nav-link">Laboratory</a>
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#awards" class="nav-link">Awards &amp; Honors</a>
+        <a href="#contact" class="nav-link nav-cta">Contact Us</a>
+      </nav>
+    </div>
+  </header>
 
-    <body>
-        <div class="wrapper">
-            <!-- Header Start -->
-            <div class="header">
-                <div class="container-fluid">
-                    <div class="row align-items-center">
-                        <div class="col-lg-2">
-                            <div class="brand">
-                                <a href="index.html">
-                                    <img src="img/logo.png" alt="Logo">
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-lg-10">
-                            <div class="topbar">
-                                <div class="topbar-col">
-                                    <a href="tel:+012 345 67890"><i class="fa fa-phone-alt"></i>+91-94340-16966</a>
-                                </div>
-                                <div class="topbar-col">
-                                    <a href="mailto:info@example.com"><i class="fa fa-envelope"></i>amohanty@mech.iitkgp.ac.in</a>
-                                </div>
-                                <div class="topbar-col">
-                                    <div class="topbar-social">
-                                        <a href=""><i class="fab fa-twitter"></i></a>
-                                        <a href=""><i class="fab fa-facebook-f"></i></a>
-                                        <a href=""><i class="fab fa-youtube"></i></a>
-                                        <a href=""><i class="fab fa-instagram"></i></a>
-                                        <a href=""><i class="fab fa-linkedin-in"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="navbar navbar-expand-lg bg-light navbar-light">
-                                <a href="#" class="navbar-brand">MENU</a>
-                                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                                    <span class="navbar-toggler-icon"></span>
-                                </button>
-
-                                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-                                    <div class="navbar-nav ml-auto" class="w3-bar w3-border w3-light-grey">
-                                  <a href="index.html" class="w3-bar-item w3-button active" >Home</a>
-                                  <a href="about.html" class="w3-bar-item w3-button">About Us</a>
-                                  <a href="Research.html" class="w3-bar-item w3-button">Research</a>
-                                  <a href="Laboratory.html" class="w3-bar-item w3-button">Laboratory</a>
-                                  <a href="Resources.html" class="w3-bar-item w3-button">Resources</a>
-                                  <a href="Projects.html" class="w3-bar-item w3-button">Projects</a>
-                                  <a href="Awards.html" class="w3-bar-item w3-button">Awards and Honors</a>
-                                  <a href="Photo.html" class="w3-bar-item w3-button">Photo Gallery</a>
-                                  <a href="Sponsors.html" class="w3-bar-item w3-button">Sponsors</a>
-                                  <a href="Contact.html" class="w3-bar-item w3-button">Contact Us</a>
-                                        
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill">Acoustics • Vibration • Condition Monitoring</div>
+        <h1>Research, Consulting &amp; Teaching in <span class="accent">Acoustics &amp; Signal Processing</span></h1>
+        <p class="hero-sub">
+          Advancing industrial noise control, green acoustic metamaterials, automotive NVH, underwater acoustics, and machinery fault diagnosis &amp; prognosis at the Indian Institute of Technology Kharagpur.
+        </p>
+        <div class="hero-actions">
+          <a href="#research" class="btn btn-primary">Explore Research Areas</a>
+          <a href="#contact" class="btn btn-secondary">Consultancy &amp; Contact</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">17+</span>
+            <span class="stat-label">Core Research Domains</span>
           </div>
-    </div>
-            <!-- Header End -->
+          <div class="stat">
+            <span class="stat-num">Top 2%</span>
+            <span class="stat-label">Global Researcher (Stanford)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">NPTEL / GIAN</span>
+            <span class="stat-label">National Video Courses</span>
+          </div>
+        </div>
+      </div>
 
-
-            <!-- Hero Start -->
-            <div class="hero">
-                <div class="container-fluid">
-                    <div class="row align-items-center">
-                        <div class="col-md-6">
-                            <h3>A site for Research, Consulting and Teaching in the areas in the following areas:</h3>
-                            
-                            <p>Acoustics</p>
-<p>Building Acoustics</p>
-<p>Studio Design</p>
-<p>Active Noise Control</p>
-<p>Building Acoustics</p>
-<p>Machinery Noise Control</p>
-<p>Natural Materials for Noise Control</p>
-<p>Product Sound Quality Evaluation</p>
-<p>Instrumentation and Signal Processing</p>
-<p>Field Noise and Vibration Measurement</p>
-<p>Machinery Fault Diagnosis and Prognosis</p>
-<p>Motor Current Signature Analysis</p>
-<p>Wireless Data Acquisition</p>
-<p>Rotor Balancing</p>
-<p>Automotive Noise  Vibration and Harshness</p>
-<p>Underwater Acoustics</p>
-<p>Vibration Isolation and Control</p>
-<p>Environmental Noise Survey</p>
-<p>Machinery Health Monitoring
-</p>
-                            
-                        </div>
-                        <div class="col-md-6">
-                            <img src="img/hero.png" alt="Image">
-                        </div>
-                    </div>
-                </div>
+      <div class="hero-visual">
+        <div class="wave-card">
+          <div class="wave-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="wave-title">acoustic_spectrum_monitor.sys</span>
+          </div>
+          <canvas id="waveCanvas" width="460" height="220"></canvas>
+          <div class="wave-footer">
+            <div>
+              <span class="mono-label">LAB</span>
+              <span class="mono-val">Mechanical Systems &amp; Signal Processing</span>
             </div>
-            <!-- Hero End -->
-            
-            
-            <!-- About Start --><!-- About End -->
-
-
-           
-            <!-- Footer Start -->
-            <div class="footer">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-5">
-                            <div class="footer-about">
-                                <h2>Contact Us</h2>
-                                
-                                <br>
-                                <p><i class="fa fa-map-marker-alt"></i>Department of Mechanical Engineering<br>IIT Kharagpur</p>
-                                <p><i class="fa fa-phone-alt"></i>+91-94340-16966</p>
-                                <p><i class="fa fa-envelope"></i>amohanty@mech.iitkgp.ac.in</p>
-                            </div>
-                        </div>
-                        <div class="col-md-7">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="footer-link">
-                                        <h2>Quick Link</h2>
-                                        <a href="about.html">About Us</a>
-                                        <a href="Research.html">Research</a>
-                                        <a href="Laboratory.html">Laboratory</a>
-                                        <a href="Resources.html">Resources</a>
-                                        <a href="Projects.html">Projects</a>
-                                        <a href="Contact.html">Contact Us</a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="footer-link">
-                                        <h2>Useful Link</h2>
-                                        <a href="Awards.html">Awards and Honors</a>
-                                        <a href="Photo.html">Photo Gallery</a>
-                                        <a href="Sponsors.html">Sponsors</a>
-                                      
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="container copyright">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <p>&copy; <a href="#">IIT-Noise</a>, All Right Reserved.</p>
-                        </div>
-                        <div class="col-md-6">
-                            <p>Template By <a href="#">RS Multimedia</a></p>
-                        </div>
-                    </div>
-                </div>
+            <div>
+              <span class="mono-label">PI</span>
+              <span class="mono-val">Prof. A. R. Mohanty</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-            <!-- Footer End -->
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Principal Investigator</span>
+        <h2>About Prof. A. R. Mohanty</h2>
+        <p class="credentials">FNAE, FASI, FCMSI, FISEAM, FCVS, FIE(I), CEng(I)</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-bio">
+          <p>
+            <strong>Prof. Amiya Ranjan Mohanty</strong> is a Professor in the Department of Mechanical Engineering at the <strong>Indian Institute of Technology Kharagpur</strong>, having joined the institute in 1996. He holds a B.Sc. Engg. (Hons.) in Mechanical Engineering from NIT Rourkela (1986), an M.Tech. in Machine Design from IIT Kharagpur (1988), and a Ph.D. in Noise Control from the University of Kentucky, Lexington, USA (1993).
+          </p>
+          <p>
+            Following his doctorate, he served as a Postdoctoral Fellow in Active Noise Control at the <strong>Ray W. Herrick Laboratories</strong>, School of Mechanical Engineering, Purdue University, USA. He has also held visiting professor assignments in France, Singapore, and the United States, and served as the <em>Shyamal Ghosh and Sunanda Ghosh Chair Professor</em> at IIT Kharagpur (2017–2020).
+          </p>
+          <p>
+            An active educator in MHRD's <strong>NPTEL, SWAYAM, and GIAN</strong> initiatives, his video lecture series on <em>Machinery Condition Monitoring</em> and <em>Acoustics and Industrial Noise Control</em> are widely followed across academia and industry.
+          </p>
         </div>
 
-        <!-- JavaScript Libraries -->
-        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-        <script src="lib/slick/slick.min.js"></script>
-        <script src="lib/isotope/isotope.pkgd.min.js"></script>
-        <script src="lib/lightbox/js/lightbox.min.js"></script>
+        <div class="card about-highlights">
+          <h3>Academic &amp; Leadership Highlights</h3>
+          <ul class="check-list">
+            <li>Cited by Stanford University among the <strong>Top 2% Scientists</strong> worldwide in his field</li>
+            <li>Selected by MHRD, Govt. of India for the <strong>LEAP</strong> program at Cambridge University, UK (2019)</li>
+            <li>Recipient of the <strong>V. Bhujanga Rao Endowment Lecture Award</strong> (Condition Monitoring Society of India)</li>
+            <li>Recipient of the <strong>Overseas Academic Programme (OAP)</strong> Fellowship, National University of Singapore</li>
+            <li>Registered Chartered Engineer in India &amp; Fellow of FNAE, FASI, FCMSI, FISEAM, FCVS, and FIE(I)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Template Javascript -->
-        <script src="js/main.js"></script>
-    </body>
+  <!-- Research Areas -->
+  <section class="section section-alt" id="research">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Core Competencies</span>
+        <h2>Research, Consulting &amp; Teaching Areas</h2>
+        <p>Comprehensive acoustic, vibration, and condition monitoring capabilities from fundamental modeling to field deployment.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All Areas (17)</button>
+        <button class="filter-btn" data-filter="acoustics">Acoustics &amp; Noise Control</button>
+        <button class="filter-btn" data-filter="diagnostics">Diagnostics &amp; Signal Processing</button>
+        <button class="filter-btn" data-filter="vibration">NVH &amp; Vibration</button>
+      </div>
+
+      <div class="research-grid" id="researchGrid">
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">01</span>
+          <h3>Acoustics</h3>
+          <p>Theoretical, numerical, and experimental acoustic wave propagation, characterization, and sound field modeling.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">02</span>
+          <h3>Building Acoustics</h3>
+          <p>Architectural sound insulation, reverberation control, HVAC noise mitigation, and auditorium acoustic design.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">03</span>
+          <h3>Studio Design</h3>
+          <p>Precision room acoustics, modal isolation, and low-noise background engineering for recording and broadcast studios.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">04</span>
+          <h3>Active Noise Control</h3>
+          <p>Adaptive feedforward/feedback anti-noise algorithms and real-time DSP controllers for low-frequency noise suppression.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">05</span>
+          <h3>Machinery Noise Control</h3>
+          <p>Acoustic enclosures, reactive/dissipative silencers, and source-path-receiver engineering for industrial equipment.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">06</span>
+          <h3>Natural Materials for Noise Control</h3>
+          <p>Sustainable, biodegradable jute and natural fiber composites and acoustic metamaterials for green sound absorption.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">07</span>
+          <h3>Product Sound Quality Evaluation</h3>
+          <p>Psychoacoustic metrics (loudness, sharpness, roughness) for home appliances, HVAC systems, and consumer products.</p>
+        </div>
+        <div class="card research-card" data-cat="diagnostics">
+          <span class="card-index">08</span>
+          <h3>Instrumentation and Signal Processing</h3>
+          <p>Multi-channel spectral analysis, empirical mode decomposition, time-frequency diagnostics, and sensor arrays.</p>
+        </div>
+        <div class="card research-card" data-cat="vibration">
+          <span class="card-index">09</span>
+          <h3>Field Noise and Vibration Measurement</h3>
+          <p>On-site sound intensity mapping, source ranking, and structural vibration audits across plants and infrastructure.</p>
+        </div>
+        <div class="card research-card" data-cat="diagnostics">
+          <span class="card-index">10</span>
+          <h3>Machinery Fault Diagnosis and Prognosis</h3>
+          <p>Early bearing, gear, and rotor defect detection alongside remaining useful life (RUL) estimation.</p>
+        </div>
+        <div class="card research-card" data-cat="diagnostics">
+          <span class="card-index">11</span>
+          <h3>Motor Current Signature Analysis</h3>
+          <p>Non-invasive electrical signature analysis (MCSA/ESA) for induction motors, eAxles, and rotating drives.</p>
+        </div>
+        <div class="card research-card" data-cat="diagnostics">
+          <span class="card-index">12</span>
+          <h3>Wireless Data Acquisition</h3>
+          <p>Industrial IoT sensor nodes and remote telemetry architectures for continuous equipment health monitoring.</p>
+        </div>
+        <div class="card research-card" data-cat="vibration">
+          <span class="card-index">13</span>
+          <h3>Rotor Balancing</h3>
+          <p>Single- and multi-plane field dynamic balancing of high-speed turbines, fans, blowers, and rotating shafts.</p>
+        </div>
+        <div class="card research-card" data-cat="vibration">
+          <span class="card-index">14</span>
+          <h3>Automotive Noise Vibration and Harshness</h3>
+          <p>Cabin noise mapping, powertrain/clutch NVH optimization, engine misfire detection, and rail coach comfort.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">15</span>
+          <h3>Underwater Acoustics</h3>
+          <p>Acoustic metamaterial structures, underwater impact/burst signal detection, and marine platform vibration monitoring.</p>
+        </div>
+        <div class="card research-card" data-cat="vibration">
+          <span class="card-index">16</span>
+          <h3>Vibration Isolation and Control</h3>
+          <p>Passive and active vibration isolation mounts, seismic compliance, and shock isolation for heavy machinery.</p>
+        </div>
+        <div class="card research-card" data-cat="acoustics">
+          <span class="card-index">17</span>
+          <h3>Environmental Noise Survey</h3>
+          <p>Community, industrial boundary, and transportation noise mapping in compliance with regulatory standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Laboratory & Resources -->
+  <section class="section" id="laboratory">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-head left">
+            <span class="section-tag">Infrastructure</span>
+            <h2>Laboratory Facilities</h2>
+            <p>Mechanical Systems &amp; Signal Processing Laboratory, Department of Mechanical Engineering, IIT Kharagpur.</p>
+          </div>
+          <div class="card">
+            <ul class="feature-list">
+              <li>
+                <strong>Acoustical Impedance Tube &amp; Material Testing</strong>
+                <span>Normal-incidence sound absorption and transmission loss evaluation of porous, natural fiber, and metamaterial samples.</span>
+              </li>
+              <li>
+                <strong>Multi-Channel FFT &amp; Sound Intensity Analyzers</strong>
+                <span>Precision microphones, accelerometers, laser vibrometers, and acoustic camera/source localization instrumentation.</span>
+              </li>
+              <li>
+                <strong>Machinery Fault Simulator &amp; Rotor Test Rigs</strong>
+                <span>Dedicated testbeds for bearing/gear fault seeded testing, rotor balancing, and Motor Current Signature Analysis (MCSA).</span>
+              </li>
+              <li>
+                <strong>Active Noise Control &amp; Wireless DAQ Systems</strong>
+                <span>Real-time DSP controllers and IIoT wireless vibration/current acquisition nodes for remote condition monitoring.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="resources">
+          <div class="section-head left">
+            <span class="section-tag">Teaching &amp; Open Courseware</span>
+            <h2>NPTEL &amp; GIAN Resources</h2>
+            <p>Video lectures, course notes, and reference material developed for students and practicing engineers.</p>
+          </div>
+          <div class="stack-cards">
+            <div class="card resource-card">
+              <div class="badge">NPTEL / YouTube</div>
+              <h3>Machinery Condition Monitoring</h3>
+              <p>Comprehensive lecture series covering vibration analysis, signal processing, rotor dynamics, MCSA, and tribological/thermographic diagnostics.</p>
+              <a href="https://nptel.iitkgp.ac.in/" target="_blank" rel="noopener" class="text-link">Explore NPTEL Portal →</a>
+            </div>
+            <div class="card resource-card">
+              <div class="badge">NPTEL / GIAN</div>
+              <h3>Acoustics and Industrial Noise Control</h3>
+              <p>Fundamentals of acoustics, room and building acoustics, silencers, enclosures, vibration isolation, and product sound quality.</p>
+              <a href="https://www.iitkgp.ac.in/department/ME/faculty/me-amohanty" target="_blank" rel="noopener" class="text-link">View IIT Kharagpur Faculty Profile →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Sponsors -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Sponsored Research &amp; Industrial Consultancy</span>
+        <h2>Selected Projects &amp; Sponsors</h2>
+        <p>Delivering applied acoustic, vibration, and condition monitoring solutions across defense, automotive, rail, and heavy industry.</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="card">
+          <h3>Defense &amp; Strategic R&amp;D</h3>
+          <ul class="bullet-list">
+            <li>Meta-structures for underwater noise control (Naval Research Board, DRDO)</li>
+            <li>Progressive Wave Tube Acoustic Test Facility (Research Centre Imarat)</li>
+            <li>Robust signal processing for underwater impact &amp; burst noise detection</li>
+            <li>Sound proofing of Tech Complex at INS Dega, Visakhapatnam</li>
+            <li>Sound localization of high-explosive artillery shell explosions</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Automotive, Rail &amp; Appliances</h3>
+          <ul class="bullet-list">
+            <li>Acoustic scheme for improved NVH comfort in LHB Non-AC railway coaches</li>
+            <li>Exterior &amp; interior noise mapping and source ranking in HHP locomotives</li>
+            <li>Natural jute-composite noise reduction for domestic refrigerators</li>
+            <li>NVH optimization for automotive clutches, propeller shafts &amp; eAxle MCSA</li>
+            <li>Noise reduction in air coolers, portable ACs, and mixer grinders</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Industrial &amp; Architectural Acoustics</h3>
+          <ul class="bullet-list">
+            <li>Acoustic &amp; HVAC design for 700-seater auditoriums &amp; Kolkata Kala Kendra</li>
+            <li>Noise reduction in amorphous metal transformers &amp; data centers</li>
+            <li>Wireless equipment health monitoring &amp; IIoT electrical signature analysis</li>
+            <li>Seismic compliance &amp; structural health monitoring of industrial facilities</li>
+            <li>Blower silencer design &amp; 600 TPH ball mill vibration/acoustic studies</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sponsors-strip" id="awards">
+        <span class="sponsors-label">Key Sponsors &amp; Collaborators:</span>
+        <div class="sponsor-tags">
+          <span>DRDO / Naval Research Board</span>
+          <span>Research Centre Imarat (RCI)</span>
+          <span>Ministry of Education (NPTEL / GIAN)</span>
+          <span>Indian Railways</span>
+          <span>SRIC, IIT Kharagpur</span>
+          <span>Industrial &amp; Automotive Partners</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-info">
+          <span class="section-tag">Get in Touch</span>
+          <h2>Contact Us</h2>
+          <p>For academic collaborations, doctoral/postdoctoral inquiries, or industrial noise &amp; vibration consultancy:</p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-label">Principal Investigator</span>
+              <span class="contact-val">Prof. A. R. Mohanty</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Department &amp; Institute</span>
+              <span class="contact-val">Department of Mechanical Engineering, IIT Kharagpur, Kharagpur – 721302, West Bengal, India</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <a href="tel:+919434016966" class="contact-val link">+91-94340-16966</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:amohanty@mech.iitkgp.ac.in" class="contact-val link">amohanty@mech.iitkgp.ac.in</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Send an Inquiry</h3>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Dr. / Mr. / Ms. Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="name@organization.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Area of Inquiry</label>
+            <select id="subject">
+              <option value="Industrial Consultancy">Industrial Noise / Vibration Consultancy</option>
+              <option value="Research Collaboration">Research Collaboration</option>
+              <option value="NPTEL / Course Query">NPTEL / Teaching Resources</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Briefly describe your project or question..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Compose Email to Prof. Mohanty</button>
+          <p class="form-note">Opens your default email client pre-addressed to <code>amohanty@mech.iitkgp.ac.in</code>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-badge">IIT-NOISE</span>
+          <span class="brand-text">Noise-IIT Kharagpur</span>
+        </div>
+        <p class="footer-desc">
+          Department of Mechanical Engineering<br />
+          Indian Institute of Technology Kharagpur<br />
+          +91-94340-16966 • amohanty@mech.iitkgp.ac.in
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#laboratory">Laboratory</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Useful Links</h4>
+        <ul class="footer-links">
+          <li><a href="#awards">Awards and Honors</a></li>
+          <li><a href="#projects">Sponsors</a></li>
+          <li><a href="https://www.iitkgp.ac.in/department/ME/faculty/me-amohanty" target="_blank" rel="noopener">IIT Kharagpur Faculty Page</a></li>
+          <li><a href="https://nptel.iitkgp.ac.in/" target="_blank" rel="noopener">NPTEL IIT Kharagpur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© IIT-Noise, All Rights Reserved. Department of Mechanical Engineering, IIT Kharagpur.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
