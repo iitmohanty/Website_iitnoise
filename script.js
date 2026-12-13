@@ -6,33 +6,31 @@ if (navToggle && navMenu) {
   navToggle.addEventListener('click', () => {
     navMenu.classList.toggle('open');
   });
-
-  navMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => navMenu.classList.remove('open'));
-  });
 }
 
-// Research Category Filter
+// Research Category Filter (on research.html)
 const filterButtons = document.querySelectorAll('.filter-btn');
 const researchCards = document.querySelectorAll('.research-card');
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    filterButtons.forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
+if (filterButtons.length && researchCards.length) {
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
 
-    const filter = btn.dataset.filter;
-    researchCards.forEach((card) => {
-      if (filter === 'all' || card.dataset.cat === filter) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
+      const filter = btn.dataset.filter;
+      researchCards.forEach((card) => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
     });
   });
-});
+}
 
-// Acoustic Waveform Visualization
+// Acoustic Waveform Visualization (on index.html)
 const canvas = document.getElementById('waveCanvas');
 if (canvas) {
   const ctx = canvas.getContext('2d');
@@ -43,7 +41,6 @@ if (canvas) {
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle grid lines
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
     ctx.lineWidth = 1;
     for (let x = 0; x < w; x += 32) {
@@ -59,7 +56,6 @@ if (canvas) {
       ctx.stroke();
     }
 
-    // Primary & harmonic acoustic waves
     const waves = [
       { amp: 44, freq: 0.018, speed: 0.04, color: '#38bdf8', width: 2.2 },
       { amp: 24, freq: 0.036, speed: -0.03, color: '#34d399', width: 1.5 },
@@ -87,7 +83,7 @@ if (canvas) {
   drawWave();
 }
 
-// Mailto Contact Form Handler (static-site friendly for GitHub Pages)
+// Contact Form Mailto Handler (on contact.html)
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
