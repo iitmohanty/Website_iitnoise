@@ -9,20 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Lockheed Martin Blue Palette */
-      --bg-primary: #003478;       /* Lockheed Martin Deep Blue (Pantone 294 C) */
-      --bg-deep: #001f4d;          /* Deep Aerospace Navy for topbar/footer/chrome */
-      --bg-secondary: #00285e;     /* Elevated Navy surface */
-      --bg-card: #002b66;          /* Card base surface */
-      --bg-card-hover: #003e91;    /* Card hover surface */
+      --bg-primary: #003478;
+      --bg-deep: #001f4d;
+      --bg-secondary: #00285e;
+      --bg-card: #002b66;
+      --bg-card-hover: #003e91;
       --border: rgba(208, 225, 249, 0.22);
       --border-accent: rgba(102, 178, 255, 0.65);
       --text-primary: #ffffff;
       --text-secondary: #d0e1f9;
       --text-muted: #93b8e8;
-      --accent: #66b2ff;           /* High-contrast aerospace highlight blue */
-      --accent-strong: #005bad;    /* Lockheed Martin Brand Blue (Pantone 300 C) */
-      --accent-bright: #0072ce;    /* Vibrant signal blue for gradients/hover */
+      --accent: #66b2ff;
+      --accent-strong: #005bad;
+      --accent-bright: #0072ce;
       --accent-glow: rgba(102, 178, 255, 0.16);
       --radius: 14px;
       --transition: 0.22s ease;
@@ -51,7 +50,6 @@
       padding: 0 24px;
     }
 
-    /* Topbar */
     .topbar {
       background: var(--bg-deep);
       border-bottom: 1px solid var(--border);
@@ -64,7 +62,6 @@
     .topbar-links a:hover { color: var(--accent); }
     .divider { color: var(--text-muted); }
 
-    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -94,7 +91,6 @@
     .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
     .nav-toggle span { width: 24px; height: 2px; background: var(--text-primary); }
 
-    /* Hero */
     .hero {
       position: relative;
       padding: 72px 0 64px;
@@ -131,20 +127,83 @@
     .stat-num { display: block; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
     .stat-label { font-size: 0.8rem; color: var(--text-secondary); }
 
-    /* Wave Card */
-    .wave-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0, 18, 48, 0.5); }
-    .wave-header { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: var(--bg-deep); border-bottom: 1px solid var(--border); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot.red { background: #ef4444; }
-    .dot.yellow { background: #f59e0b; }
-    .dot.green { background: #10b981; }
-    .wave-title { margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-secondary); }
-    #waveCanvas { display: block; width: 100%; height: 220px; background: radial-gradient(circle at center, #002b66 0%, #001a40 100%); }
-    .wave-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--border); background: var(--bg-deep); }
+    .book-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 18, 48, 0.5);
+    }
+    .book-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+    }
+    .book-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .book-publisher {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .book-body {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 20px;
+      background: radial-gradient(circle at center, #002b66 0%, #001a40 100%);
+    }
+    .book-cover-link {
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .book-cover-link:hover {
+      transform: scale(1.03);
+    }
+    .book-cover {
+      width: 118px;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+    .book-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .book-author {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .book-btn {
+      padding: 9px 16px;
+      font-size: 0.84rem;
+    }
+    .book-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-deep);
+    }
     .mono-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
     .mono-val { font-size: 0.82rem; font-weight: 500; color: var(--text-primary); }
 
-    /* Portal Cards Section */
     .section { padding: 64px 0; }
     .section-heading {
       margin-bottom: 28px;
@@ -230,7 +289,6 @@
       color: #ffffff;
     }
 
-    /* Footer */
     .footer { background: var(--bg-deep); border-top: 1px solid var(--border); padding-top: 48px; margin-top: auto; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr; gap: 32px; padding-bottom: 36px; }
     .footer-brand { margin-bottom: 14px; }
@@ -255,6 +313,13 @@
 
     @media (max-width: 640px) {
       .portal-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .book-body {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -321,20 +386,40 @@
           </div>
         </div>
 
-        <div class="wave-card">
-          <div class="wave-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="wave-title">acoustic_spectrum_monitor.sys</span>
+        <div class="book-card">
+          <div class="book-header">
+            <span class="book-badge">Featured Textbook</span>
+            <span class="book-publisher">CRC Press</span>
           </div>
-          <canvas id="waveCanvas" width="460" height="220"></canvas>
-          <div class="wave-footer">
+          <div class="book-body">
+            <a href="https://www.amazon.in/MACHINERY-CONDITION-MONITORING-PRINCIPLES-PRACTICES/dp/1138583219" target="_blank" rel="noopener noreferrer" class="book-cover-link">
+              <img 
+                src="https://m.media-amazon.com/images/I/51n5cXBb+PL._AC_.jpg" 
+                alt="Machinery Condition Monitoring: Principles and Practices by Amiya R. Mohanty" 
+                class="book-cover"
+              />
+            </a>
+            <div class="book-info">
+              <h3>Machinery Condition Monitoring: Principles and Practices</h3>
+              <p class="book-author">Prof. Amiya R. Mohanty</p>
+              <a 
+                href="https://www.amazon.in/MACHINERY-CONDITION-MONITORING-PRINCIPLES-PRACTICES/dp/1138583219" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="btn btn-primary book-btn"
+              >
+                View on Amazon &rarr;
+              </a>
+            </div>
+          </div>
+          <div class="book-footer">
             <div>
-              <span class="mono-label">LAB</span>
-              <span class="mono-val">Mechanical Systems &amp; Signal Processing</span>
+              <span class="mono-label">PUBLISHER</span>
+              <span class="mono-val">Taylor &amp; Francis</span>
             </div>
             <div>
-              <span class="mono-label">PI</span>
-              <span class="mono-val">Prof. A. R. Mohanty</span>
+              <span class="mono-label">EDITION</span>
+              <span class="mono-val">Special Indian Edition</span>
             </div>
           </div>
         </div>
@@ -447,39 +532,6 @@
     const navMenu = document.getElementById('navMenu');
     if (navToggle && navMenu) {
       navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
-    }
-
-    const canvas = document.getElementById('waveCanvas');
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      let phase = 0;
-      function drawWave() {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(208, 225, 249, 0.1)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-        const waves = [
-          { amp: 44, freq: 0.018, speed: 0.04, color: '#66b2ff', width: 2.2 },
-          { amp: 24, freq: 0.036, speed: -0.03, color: '#38bdf8', width: 1.5 },
-          { amp: 14, freq: 0.06, speed: 0.06, color: 'rgba(255, 255, 255, 0.72)', width: 1.2 }
-        ];
-        waves.forEach((wave) => {
-          ctx.beginPath();
-          ctx.strokeStyle = wave.color;
-          ctx.lineWidth = wave.width;
-          for (let x = 0; x <= w; x += 2) {
-            const envelope = Math.sin((x / w) * Math.PI);
-            const y = h / 2 + Math.sin(x * wave.freq + phase * wave.speed * 25) * wave.amp * envelope;
-            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        });
-        phase += 0.03;
-        requestAnimationFrame(drawWave);
-      }
-      drawWave();
     }
   </script>
 </body>
